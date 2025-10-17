@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>학생부 기재항목 셀프 체크리스트</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; margin: 0; background: #f8f9fa; color: #212529; }
+    .container { max-width: 800px; margin: 20px auto; background: #fff; padding: 25px 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { font-size: 24px; margin: 0 0 10px; }
+    p.lead { margin: 0 0 20px; color: #495057; font-size: 16px; }
+    .progress-container { margin-bottom: 20px; }
+    .progress-bar { width: 100%; height: 12px; background-color: #e9ecef; border-radius: 6px; overflow: hidden; }
+    .progress { width: 0%; height: 100%; background-color: #0d6efd; transition: width 0.4s ease; }
+    .progress-text { text-align: right; font-size: 14px; color: #495057; margin-top: 4px; }
+    .checklist-section { border-top: 1px solid #dee2e6; padding-top: 20px; margin-top: 20px; }
+    .checklist-section h2 { font-size: 20px; margin: 0 0 15px; color: #0d6efd; }
+    .check-item { margin-bottom: 18px; padding: 15px; border: 1px solid #e9ecef; border-radius: 6px; background-color: #fff; }
+    .check-item p { margin: 0 0 10px; line-height: 1.6; }
+    .options label { margin-right: 15px; cursor: pointer; }
+    .options input { margin-right: 5px; }
+    .actions { margin-top: 30px; text-align: right; }
+    button { font-size: 15px; padding: 10px 18px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; margin-left: 10px; }
+    #printBtn { background-color: #0d6efd; color: white; }
+    #resetBtn { background-color: #6c757d; color: white; }
+    @media print {
+      body { background: #fff; }
+      .container { box-shadow: none; margin: 0; max-width: 100%; }
+      .actions, .progress-container { display: none; }
+      .check-item { border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>학생부 기재항목 셀프 체크리스트</h1>
+    <p class="lead">각 항목을 꼼꼼히 확인하고, 해당하는 상태를 선택하세요. 진행 상황이 상단에 표시됩니다.</p>
+
+    <div class="progress-container">
+      <div class="progress-bar"><div class="progress" id="progressBar"></div></div>
+      <div class="progress-text" id="progressText">0 / 0</div>
+    </div>
+
+    <form id="checklistForm">
+      <div class="checklist-section">
+        <h2>1. 인적·학적사항</h2>
+        <div class="check-item">
+          <p>본인 이름 개명한 경우, 서류 지참해서 수정</p>
+          <div class="options"><label><input type="radio" name="q1" value="1"> 해당없음</label><label><input type="radio" name="q1" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>주소 확인 후 주소지 다를 경우 담임이 누가 주소등록으로 변경</p>
+          <div class="options"><label><input type="radio" name="q2" value="1"> 이상없음</label><label><input type="radio" name="q2" value="2"> 수정필요</label></div>
+        </div>
+      </div>
+
+      <div class="checklist-section">
+        <h2>2. 출결상황</h2>
+        <div class="check-item">
+          <p>1학년 특기사항 [개근] 확인(특히 1학년 2반, 5반 출신)</p>
+          <div class="options"><label><input type="radio" name="q3" value="1"> 이상없음</label><label><input type="radio" name="q3" value="2"> 수정필요</label></div>
+        </div>
+      </div>
+
+      <div class="checklist-section">
+        <h2>3. 수상경력</h2>
+        <div class="check-item">
+          <p>1학년, 2학년 본인 수상 항목이 맞는지?</p>
+          <div class="options"><label><input type="radio" name="q4" value="1"> 이상/해당없음</label><label><input type="radio" name="q4" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>1학년, 2학년 누락된 수상내역이 있는지?</p>
+          <div class="options"><label><input type="radio" name="q5" value="1"> 이상/해당없음</label><label><input type="radio" name="q5" value="2"> 수정필요</label></div>
+        </div>
+      </div>
+
+      <div class="checklist-section">
+        <h2>6. 창의적 체험활동상황</h2>
+        <div class="check-item">
+          <p>1학년 자율활동, 동아리활동, 진로활동 특기사항의 내용이 모두 자신이 선택하고 활동한 내역이 맞는지?</p>
+          <div class="options"><label><input type="radio" name="q6" value="1"> 이상없음</label><label><input type="radio" name="q6" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>1학년 자율, 동아리, 진로활동 중 누락된 것이 있는지?(활동이 많아 글자수 제한으로 중요도가 밀려 일부러 삭제한 활동 제외)</p>
+          <div class="options"><label><input type="radio" name="q7" value="1"> 이상없음</label><label><input type="radio" name="q7" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>오타 및 중복 작성된 문장이 있는지?</p>
+          <div class="options"><label><input type="radio" name="q8" value="1"> 이상없음</label><label><input type="radio" name="q8" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>1학년 봉사활동실적에서 [장소 또는 주관기관명]에 (학교)가 아니라 (개인)이 있으며 수정해야 합니다.</p>
+          <div class="options"><label><input type="radio" name="q9" value="1"> 이상없음</label><label><input type="radio" name="q9" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>1학년 봉사활동 중 누락된 내용이 있는지?</p>
+          <div class="options"><label><input type="radio" name="q10" value="1"> 이상없음</label><label><input type="radio" name="q10" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>1학년때 봉사활동 중 ‘독거어르신 방문’ 봉사활동을 한 경우, 1월, 2월 봉사 활동이 누락되지 않았는지?</p>
+          <div class="options"><label><input type="radio" name="q11" value="1"> 이상/해당없음</label><label><input type="radio" name="q11" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>기재금지 문구가 있는지? (예: 체육대회, 외부상, 모의고사 성적, 지역명, 구체적 기업/플랫폼명, 부모직업 등)</p>
+          <div class="options"><label><input type="radio" name="q12" value="1"> 이상없음</label><label><input type="radio" name="q12" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>한가지 활동내역이 여러 군데에 기록되어서는 안됩니다. (예: 봉사 활동 내역이 진로, 동아리 등에도 기록되면 안됨)</p>
+          <div class="options"><label><input type="radio" name="q13" value="1"> 이상없음</label><label><input type="radio" name="q13" value="2"> 수정필요</label></div>
+        </div>
+      </div>
+
+      <div class="checklist-section">
+        <h2>7. 교과학습발달상황</h2>
+        <div class="check-item">
+          <p>각 교과별 세특 내용이 자신이 활동한 내용이 맞는지? 앞뒤 번호 급우와 엇갈려서 기록되지 않았는지?</p>
+          <div class="options"><label><input type="radio" name="q14" value="1"> 이상없음</label><label><input type="radio" name="q14" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>(수업량유연화)내용이 자신이 선택,작성,발표한 주제가 맞는지?</p>
+          <div class="options"><label><input type="radio" name="q15" value="1"> 이상없음</label><label><input type="radio" name="q15" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>&lt;진로선택과목&gt;이 있는 경우(공동, 타기관) 자신이 선택하고 참여한 과목이 맞는지? 혹은 누락되어 기록이 없는지?</p>
+          <div class="options"><label><input type="radio" name="q16" value="1"> 이상/해당없음</label><label><input type="radio" name="q16" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>각 항목별로 오타 및 중복 작성된 문장이 있는지?</p>
+          <div class="options"><label><input type="radio" name="q17" value="1"> 이상없음</label><label><input type="radio" name="q17" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>6.에서 예를 든 기재금지 문구가 있는지?</p>
+          <div class="options"><label><input type="radio" name="q18" value="1"> 이상없음</label><label><input type="radio" name="q18" value="2"> 수정필요</label></div>
+        </div>
+         <div class="check-item">
+          <p>2학년 과세특에서 ‘’는 안되고, ''로 변경해야 합니다.</p>
+          <div class="options"><label><input type="radio" name="q19" value="1"> 이상없음</label><label><input type="radio" name="q19" value="2"> 수정필요</label></div>
+        </div>
+      </div>
+
+      <div class="checklist-section">
+        <h2>9. 행동특성 및 종합의견</h2>
+        <div class="check-item">
+          <p>앞뒤 급우의 내용과 엇갈려서 기록된 것이 아니라 본인에 관한 종합의견이 맞는지?</p>
+          <div class="options"><label><input type="radio" name="q20" value="1"> 이상없음</label><label><input type="radio" name="q20" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>오타 및 중복된 문장이 있는지?</p>
+          <div class="options"><label><input type="radio" name="q21" value="1"> 이상없음</label><label><input type="radio" name="q21" value="2"> 수정필요</label></div>
+        </div>
+        <div class="check-item">
+          <p>6.에서 예를 든 기재금지 문구가 있는지?</p>
+          <div class="options"><label><input type="radio" name="q22" value="1"> 이상없음</label><label><input type="radio" name="q22" value="2"> 수정필요</label></div>
+        </div>
+      </div>
+    </form>
+
+    <div class="actions">
+      <button id="resetBtn">초기화</button>
+      <button id="printBtn">인쇄 또는 PDF 저장</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('checklistForm');
+      const progressBar = document.getElementById('progressBar');
+      const progressText = document.getElementById('progressText');
+      const printBtn = document.getElementById('printBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const radioButtons = form.querySelectorAll('input[type="radio"]');
+      const totalItems = new Set([...radioButtons].map(r => r.name)).size;
+
+      function updateProgress() {
+        const checkedItems = new Set([...form.querySelectorAll('input[type="radio"]:checked')].map(r => r.name)).size;
+        const percentage = totalItems > 0 ? (checkedItems / totalItems) * 100 : 0;
+        
+        progressBar.style.width = percentage + '%';
+        progressText.textContent = `${checkedItems} / ${totalItems}`;
+      }
+
+      form.addEventListener('change', updateProgress);
+
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (confirm('모든 체크 항목을 초기화하시겠습니까?')) {
+          form.reset();
+          updateProgress();
+        }
+      });
+
+      // 초기 상태 업데이트
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
